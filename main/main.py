@@ -14,10 +14,11 @@ from rag.retriever import retrieve
 from rag.generator import generate_answer
 
 app = FastAPI()
-
+FRONTEND_URL = os.getenv("FRONTEND_URL")
+FastAPI_URL = os.getenv("EXPRESS_URL")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5000"],
+    allow_origins=[f"{FRONTEND_URL}", f"{FastAPI_URL}"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
